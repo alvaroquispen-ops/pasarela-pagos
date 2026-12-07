@@ -7,10 +7,10 @@ Proyecto del curso **Sistemas Distribuidos**. Prototipo de una pasarela de pagos
 | Rol | Integrante | Responsabilidad |
 |---|---|---|
 | 1 | (Alvaro Quispe) | API REST |
-| 2 | (nombre) | Contrato gRPC y Servicio de Autorización |
-| 3 | (nombre) | Servicio de Comprobantes y persistencia |
-| 4 | (nombre) | Timeouts y reintentos |
-| 5 | (nombre) | Idempotencia |
+| 2 | (Alvaro Gomez) | Contrato gRPC y Servicio de Autorización |
+| 3 | (Raymond Peralta) | Servicio de Comprobantes y persistencia |
+| 4 | (Marco Tafur) | Timeouts y reintentos |
+| 5 | (Frank Gutierrez) | Idempotencia |
 | 6 | (nombre) | Documentación y pruebas |
 
 ## Arquitectura
