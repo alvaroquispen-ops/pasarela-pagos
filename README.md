@@ -11,7 +11,7 @@ Proyecto del curso **Sistemas Distribuidos**. Prototipo de una pasarela de pagos
 | 3 | (Raymond Peralta) | Servicio de Comprobantes y persistencia |
 | 4 | (Marco Tafur) | Timeouts y reintentos |
 | 5 | (Frank Gutierrez) | Idempotencia |
-| 6 | (nombre) | Documentación y pruebas |
+| 6 | (Nixon Salazar) | Documentación y pruebas |
 
 ## Arquitectura
 
