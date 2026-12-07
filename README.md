@@ -6,7 +6,7 @@ Proyecto del curso **Sistemas Distribuidos**. Prototipo de una pasarela de pagos
 
 | Rol | Integrante | Responsabilidad |
 |---|---|---|
-| 1 | (nombre) | API REST |
+| 1 | (Alvaro Quispe) | API REST |
 | 2 | (nombre) | Contrato gRPC y Servicio de Autorización |
 | 3 | (nombre) | Servicio de Comprobantes y persistencia |
 | 4 | (nombre) | Timeouts y reintentos |
