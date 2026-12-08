@@ -1,0 +1,53 @@
+// Contrato gRPC de la Pasarela de Pagos y Cobros (PagaFácil Perú).
+// Único archivo .proto del proyecto: lo mantiene el Rol 2; los demás roles solo lo consumen.
+//
+// Generar código Python (desde la raíz del repositorio):
+//   python -m grpc_tools.protoc -I proto --python_out=. --grpc_python_out=. proto/pagos.proto
+
+syntax = "proto3";
+
+package pagos;
+
+// ---------------------------------------------------------------------------
+// Servicio de Autorización (puerto 50051)
+// ---------------------------------------------------------------------------
+service ServicioAutorizacion {
+  // Decide si un cobro se aprueba o se rechaza.
+  // - Rechazo de negocio (límite, cliente bloqueado): respuesta OK con aprobado = false.
+  // - Error técnico (datos inválidos, servicio caído): código de estado gRPC
+  //   (INVALID_ARGUMENT, UNAVAILABLE, DEADLINE_EXCEEDED desde el cliente).
+  rpc Autorizar(AutorizarRequest) returns (AutorizarResponse);
+}
+
+message AutorizarRequest {
+  double monto = 1;        // Monto a cobrar, mayor que 0
+  string moneda = 2;       // Código ISO 4217: "PEN" o "USD"
+  string cliente_id = 3;   // Identificador del cliente o de la tarjeta/billetera
+}
+
+message AutorizarResponse {
+  bool aprobado = 1;               // true = cobro aprobado, false = rechazado
+  string codigo_autorizacion = 2;  // Código único si fue aprobado; vacío si fue rechazado
+  string motivo = 3;               // "OK" si fue aprobado; causa del rechazo en caso contrario
+}
+
+// ---------------------------------------------------------------------------
+// Servicio de Comprobantes (puerto 50052) - implementado por el Rol 3
+// ---------------------------------------------------------------------------
+service ServicioComprobantes {
+  // Emite el comprobante de un pago aprobado y lo guarda en su propia base SQLite.
+  // Es idempotente por pago_id: repetir la llamada devuelve el mismo número.
+  // Errores: INVALID_ARGUMENT (datos inválidos) y ALREADY_EXISTS (pago_id ya usado
+  // con otro monto o moneda). Ninguno de los dos es reintentable.
+  rpc Emitir(EmitirRequest) returns (EmitirResponse);
+}
+
+message EmitirRequest {
+  string pago_id = 1;   // Identificador del pago generado por la API
+  double monto = 2;
+  string moneda = 3;
+}
+
+message EmitirResponse {
+  string numero_comprobante = 1;  // Ejemplo: "B001-00000123"
+}
