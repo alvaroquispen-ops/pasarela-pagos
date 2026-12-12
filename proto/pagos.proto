@@ -16,6 +16,9 @@ service ServicioAutorizacion {
   // - Rechazo de negocio (límite, cliente bloqueado): respuesta OK con aprobado = false.
   // - Error técnico (datos inválidos, servicio caído): código de estado gRPC
   //   (INVALID_ARGUMENT, UNAVAILABLE, DEADLINE_EXCEEDED desde el cliente).
+  // - Idempotente por operation_id: si el cliente repite la llamada con el mismo
+  //   operation_id (por ejemplo, porque perdió la respuesta), recibe el resultado
+  //   original y NO se vuelve a cobrar.
   rpc Autorizar(AutorizarRequest) returns (AutorizarResponse);
 }
 
@@ -23,6 +26,8 @@ message AutorizarRequest {
   double monto = 1;        // Monto a cobrar, mayor que 0
   string moneda = 2;       // Código ISO 4217: "PEN" o "USD"
   string cliente_id = 3;   // Identificador del cliente o de la tarjeta/billetera
+  string operation_id = 4; // Opcional. Identifica la operación para evitar doble cobro al reintentar.
+                           // Si va vacío, el servicio no deduplica (comportamiento anterior).
 }
 
 message AutorizarResponse {
